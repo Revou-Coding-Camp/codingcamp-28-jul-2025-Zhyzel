@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="js/script.js"></script>
-    <title>Zhy</title>
+
+    <title>Zhyzel</title>
 </head>
 
 <body>
@@ -15,11 +15,6 @@
     <header class="bg-white">
         <div class="mx-auto flex items-center gap-6 px-4 sm:px-6 lg:px-8 py-4 max-w-screen-xl">
             <!-- Logo -->
-            <!-- <a href="#" class="logo">
-                <img src="image/logo.png" alt="Logo Bulan" class="h-20 w-20 rounded-full object-cover">
-                <h2 class="text-2xl sm:text-3xl font-bold text-indigo-700 tracking-wide">ZHYZEL</h2>
-            </a> -->
-
             <a href="#" class="flex items-center space-x-4">
                 <img src="image/logo.png" alt="Logo Bulan"
                     class="h-14 w-14 rounded-full object-cover border-2 border-indigo-600 shadow-lg" />
@@ -55,26 +50,16 @@
             <div class="max-w-prose text-left">
                 <h1 class="text-4xl font-bold text-gray-900 sm:text-5xl">
                     Hi!
-                    <strong class="text-indigo-600"> Kanna </strong>
+                    <!-- <span id="welcome-speech"></span> -->
+                    <strong id="welcome-speech" class="text-indigo-600"></strong>
                     <br>
                     Welcome back to your space!
                 </h1>
-
-                <!-- <p class="mt-4 text-base text-pretty text-gray-700 sm:text-lg/relaxed">
-                    This is not just a platform.
-                    It’s your creative playground — jadi tempat kamu belajar, berkembang, dan tunjukin karya terbaikmu.
-                    Siap produktif hari ini?
-                </p> -->
 
                 <p class="mt-4 text-base text-pretty text-gray-700 sm:text-lg/relaxed">
                     Zhyzel is more than just a platform — it's a <strong class="text-indigo-600">Zone for Human Youth
                         Zeal, Energy & Learning</strong>.
                 </p>
-
-                <!-- <p class="mt-2 text-base text-gray-700 sm:text-lg/relaxed">
-                    🌟 Built by a team of passionate creatives, Zhyzel is your digital playground where ideas grow,
-                    talents shine, and meaningful collaborations happen.
-                </p> -->
 
                 <p class="mt-2 text-base text-gray-700 sm:text-lg/relaxed">
                     We believe every young mind holds limitless potential, all they need is the right space to express,
@@ -217,18 +202,20 @@
 
     <!-- Section: Portofolio -->
 
-
     <!-- Section: Message Us -->
+
+    <script src="js/script.js"></script>
+
     <section id="message" class="py-20 px-4 bg-white">
         <div class="max-w-screen-xl mx-auto text-center">
             <h1 class="text-3xl font-bold text-gray-900 mb-4">Message Us</h1>
             <p class="text-gray-600 mb-6">Have any questions? Feel free to contact us using the form below.</p>
 
-            <form class="max-w-md mx-auto text-left space-y-4">
+            <form id="contactForm" class="max-w-md mx-auto text-left space-y-4">
                 <!-- Name -->
                 <div>
-                    <label for="name" class="block mb-1 text-sm font-medium text-gray-700">Name:</label>
-                    <input type="text" id="name" name="name"
+                    <label for="name-input" class="block mb-1 text-sm font-medium text-gray-700">Name:</label>
+                    <input type="text" id="name-input" name="name" required
                         class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500"
                         placeholder="Enter your name">
                 </div>
@@ -238,12 +225,12 @@
                     <label class="block mb-1 text-sm font-medium text-gray-700">Gender:</label>
                     <div class="flex items-center space-x-4">
                         <label class="inline-flex items-center">
-                            <input type="radio" value="male" name="Gender"
+                            <input id="gender-male" type="radio" value="male" name="gender"
                                 class="text-indigo-600 focus:ring-indigo-500">
                             <span class="ml-2">Male</span>
                         </label>
                         <label class="inline-flex items-center">
-                            <input type="radio" value="female" name="gender"
+                            <input id="gender-female" type="radio" value="female" name="gender"
                                 class="text-indigo-600 focus:ring-indigo-500">
                             <span class="ml-2">Female</span>
                         </label>
@@ -253,60 +240,76 @@
                 <!-- Date of Birth -->
                 <div>
                     <label for="dob" class="block mb-1 text-sm font-medium text-gray-700">Date of Birth:</label>
-                    <input type="date" id="dob" name="dob"
+                    <input type="date" id="dob-input" name="dob" required
                         class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500">
                 </div>
 
                 <!-- Message -->
                 <div>
                     <label for="message" class="block mb-1 text-sm font-medium text-gray-700">Message:</label>
-                    <textarea id="message" name="message" rows="4"
+                    <textarea id="message-input" name="message" rows="4" required
                         class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500"
                         placeholder="Write your message..."></textarea>
                 </div>
 
                 <!-- Submit Button -->
                 <div class="text-right">
-                    <button type="submit"
+                    <button type="button" onclick="validateForm()"
                         class="bg-indigo-600 text-white px-6 py-2 rounded hover:bg-indigo-700 transition">
                         Send
                     </button>
                 </div>
             </form>
+
+            <br />
+
+            <!-- <div class="bg-indigo-600 min-h-[100px] rounded-[4px] text-black">
+                <p id="resultForm"></p>
+            </div> -->
+
+            <div class="mt-8 bg-white border border-indigo-200 shadow-md rounded-xl p-6 max-w-md mx-auto">
+                <h2 class="text-xl font-semibold text-indigo-700 mb-4 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M8 10h.01M12 10h.01M16 10h.01M9 16h6m2 4H7a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v12a2 2 0 01-2 2z" />
+                    </svg>
+                    Your Submitted Info
+                </h2>
+                <div id="resultForm" class="space-y-2 text-gray-800 text-sm leading-relaxed">
+                    
+
+
         </div>
     </section>
 
-    <!-- Placeholder untuk hasil submit -->
-    <div id="form-result" class="hidden mt-10 block rounded-md border border-gray-300 p-4 shadow-sm sm:p-6 text-left">
-    </div>
 
-   
+    <!-- Placeholder untuk hasil submit -->
+
+
+
+
 
     <footer class="bg-white dark:bg-gray-900">
-  <div class="mx-auto max-w-screen-xl px-4 pt-16 pb-8 sm:px-6 lg:px-8">
-   
-    <div class="mt-16 border-t border-gray-100 pt-8 dark:border-gray-800">
-      <p class="text-center text-xs/relaxed text-gray-500 dark:text-gray-400">
-        © Company 2025. All rights reserved.
+        <div class="mx-auto max-w-screen-xl px-4 pt-16 pb-8 sm:px-6 lg:px-8">
 
-        <br />
+            <div class="mt-16 border-t border-gray-100 pt-8 dark:border-gray-800">
+                <p class="text-center text-xs/relaxed text-gray-500 dark:text-gray-400">
+                    © Company 2025. All rights reserved.
 
-        Created with
-        <a
-          href="#"
-          class="text-gray-700 underline transition hover:text-gray-700/75 dark:text-white dark:hover:text-white/75"
-          >ZHYZEL</a
-        >
-        and
-        <a
-          href="#"
-          class="text-gray-700 underline transition hover:text-gray-700/75 dark:text-white dark:hover:text-white/75"
-          >ZHYZEL Livewire</a
-        >.
-      </p>
-    </div>
-  </div>
-</footer>
+                    <br />
+
+                    Created with
+                    <a href="#"
+                        class="text-gray-700 underline transition hover:text-gray-700/75 dark:text-white dark:hover:text-white/75">ZHYZEL</a>
+                    and
+                    <a href="#"
+                        class="text-gray-700 underline transition hover:text-gray-700/75 dark:text-white dark:hover:text-white/75">ZHYZEL
+                        Livewire</a>.
+                </p>
+            </div>
+        </div>
+    </footer>
 
 
 
